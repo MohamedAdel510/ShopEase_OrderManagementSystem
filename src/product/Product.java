@@ -33,7 +33,7 @@ public abstract class Product {
     }
 
     public void setBasePrice(double basePrice) {
-        if(basePrice < 0){
+        if(basePrice <= 0){
             throw  new IllegalArgumentException("Base price must be grater than zero");
         }
         this.basePrice = basePrice;

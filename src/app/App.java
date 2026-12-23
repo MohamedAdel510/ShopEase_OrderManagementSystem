@@ -111,19 +111,26 @@ public class App {
         printOptions(payOptions, "Cancel");
         return switch (Validations.getValidOption(0, payOptions.length)){
             case 0 -> null;
-            case 1 -> PaymentFactory.creatCashOnDelivery();
+            case 1 -> PaymentFactory.createCashOnDelivery();
             case 2 -> {
                 String cardHolderName = Validations.getValidString("Enter Card Holder Name: ");
                 String cardHolderNumber = Validations.getValidStringBasedOnRegex("Enter Card Holder Number: ","\\d{16}", "Card number must be 16 digits");
-                int availableLimit = Validations.getPositiveInt("Enter Available limit for this card: ");
-                yield PaymentFactory.creatCard(cardHolderName, cardHolderNumber, availableLimit);
+                double availableLimit = Validations.getPositiveDouble("Enter Available limit for this card: ");
+                yield PaymentFactory.createCard(cardHolderName, cardHolderNumber, availableLimit);
             }
             default -> {
                 String phoneNumber = Validations.getValidStringBasedOnRegex("Enter Phone Number: ", "01\\d{9}", "Exactly 11 digits, starting with “01”");
                 double balance = Validations.getPositiveDouble("Enter Wallet Balance: ");
-                yield  PaymentFactory.creatWallet(phoneNumber, balance);
+                yield  PaymentFactory.createWallet(phoneNumber, balance);
             }
         };
+    }
+    private static void showOrderPaymentInfo(Order order){
+        System.out.println("Payment Method: " + order.getPaymentMethodName());
+        System.out.println("Total: " + order.calculateTotal());
+        System.out.println("Fee: " + order.getPaymentFee());
+        System.out.println("Amount charged: " + order.getAmountPaid());
+        System.out.println("Status: " + order.getOrderStatus());
     }
     private static void payForOrderOption(){
         String orderId = Validations.getValidString("Enter Order Id: ");
@@ -155,7 +162,7 @@ public class App {
             return;
         }
         if(success){
-           order.showOrderPaymentInfo();
+           showOrderPaymentInfo(order);
            return;
         }
         System.out.println("Payment declined by <"+paymentMethod.getName() +">. Order <"+order.getOrderId()+"> is still "+order.getOrderStatus()+".");

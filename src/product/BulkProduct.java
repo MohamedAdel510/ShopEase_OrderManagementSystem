@@ -16,7 +16,7 @@ public class BulkProduct extends Product{
     }
 
     public void setDiscountPercent(double discountPercent) {
-        if(discountPercent < 1 || discountPercent > 50){
+        if(discountPercent <= 0 || discountPercent > 50){
             throw new IllegalArgumentException("Discount Percent Must be greater than 0 and at most 50");
         }
         this.discountPercent = discountPercent;

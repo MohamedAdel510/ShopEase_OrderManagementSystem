@@ -8,14 +8,14 @@ import java.util.Collection;
 import java.util.List;
 
 public class Order {
-     final String orderId;
-     static int  nextOrderNumber = 1000;
-     String customerName;
-     final ArrayList<OrderItem> items;
-     OrderStatus orderStatus;
-     String paymentMethodName;
-     double paymentFee;
-     double amountPaid;
+     private final String orderId;
+     private static int  nextOrderNumber = 1000;
+     private String customerName;
+     private final ArrayList<OrderItem> items;
+     private OrderStatus orderStatus;
+     private String paymentMethodName;
+     private double paymentFee;
+     private double amountPaid;
 
     public Order(String customerName, ArrayList<OrderItem> items, OrderStatus orderStatus, String paymentMethodName, double paymentFee, double amountPaid) {
         setCustomerName(customerName);
@@ -51,8 +51,8 @@ public class Order {
         this.customerName = customerName;
     }
 
-    public ArrayList<OrderItem> getItems() {
-        return (ArrayList<OrderItem>) List.copyOf(items);
+    public List<OrderItem> getItems() {
+        return  List.copyOf(items);
     }
 
     public OrderStatus getOrderStatus() {
@@ -163,13 +163,7 @@ public class Order {
         return 0.0;
     }
 
-    public void showOrderPaymentInfo(){
-        System.out.println("Payment Method: " + paymentMethodName);
-        System.out.println("Total: " + calculateTotal());
-        System.out.println("Fee: " + paymentFee);
-        System.out.println("Amount charged: " + amountPaid);
-        System.out.println("Status: " + orderStatus);
-    }
+
 
     @Override
     public String toString() {

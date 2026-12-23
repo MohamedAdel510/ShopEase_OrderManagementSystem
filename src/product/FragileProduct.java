@@ -21,6 +21,7 @@ public class FragileProduct extends Product{
 
     @Override
     public double calculateItemTotal(int quantity) {
+        validateQuantity(quantity);
         return (getBasePrice() + getPackagingFee())*quantity;
     }
 

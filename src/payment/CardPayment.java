@@ -17,9 +17,6 @@ public class CardPayment implements PaymentMethod{
         this.cardHolderName = cardHolderName;
     }
 
-    public String getCardNumber() {
-        return cardNumber;
-    }
 
     public CardPayment(String cardHolderName, String cardNumber, double availableLimit) {
         setCardHolderName(cardHolderName);
@@ -47,7 +44,7 @@ public class CardPayment implements PaymentMethod{
 
     @Override
     public String getName() {
-        return "Card number: ***********" + cardNumber.substring(12, 15);
+        return "Card ending: ************" + cardNumber.substring(12);
     }
 
     @Override

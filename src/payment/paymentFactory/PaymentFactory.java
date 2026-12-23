@@ -6,13 +6,13 @@ import payment.PaymentMethod;
 import payment.WalletPayment;
 
 public class PaymentFactory {
-    public static PaymentMethod creatCashOnDelivery(){
+    public static PaymentMethod createCashOnDelivery(){
         return new CashOnDelivery();
     }
-    public static PaymentMethod creatCard(String holder, String number, double limit){
+    public static PaymentMethod createCard(String holder, String number, double limit){
         return new CardPayment(holder, number, limit);
     }
-    public static PaymentMethod creatWallet(String phoneNumber, double balance){
+    public static PaymentMethod createWallet(String phoneNumber, double balance){
         return new WalletPayment(phoneNumber, balance);
     }
 }
